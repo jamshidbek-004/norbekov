@@ -961,9 +961,9 @@ mask:radial-gradient(circle var(--nr) at calc(100% - var(--sw)) 0,#0000 97%,#000
 <!-- ================= STICKY BAR ================= -->
 <div class="sbar" id="nm-sbar">
  <div class="sbar-in glass">
-  <div class="tick" aria-label="Intensiv narxlari 1 900 000 so‘mdan 10 000 000 so‘mgacha"><div class="tick-track" aria-hidden="true">
-   <span>Intensiv narxlari: <b>1 900 000</b> so‘mdan <b>10 000 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span><span>Intensiv narxlari: <b>1 900 000</b> so‘mdan <b>10 000 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span>
-   <span>Intensiv narxlari: <b>1 900 000</b> so‘mdan <b>10 000 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span><span>Intensiv narxlari: <b>1 900 000</b> so‘mdan <b>10 000 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span>
+  <div class="tick" aria-label="Intensiv narxlari 2 200 000 so‘mdan 8 900 000 so‘mgacha"><div class="tick-track" aria-hidden="true">
+   <span>Intensiv narxlari: <b>2 200 000</b> so‘mdan <b>8 900 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span><span>Intensiv narxlari: <b>2 200 000</b> so‘mdan <b>8 900 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span>
+   <span>Intensiv narxlari: <b>2 200 000</b> so‘mdan <b>8 900 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span><span>Intensiv narxlari: <b>2 200 000</b> so‘mdan <b>8 900 000</b> so‘mgacha <svg class="ic fill"><use href="#i-spark"/></svg></span>
   </div></div>
   <a class="btn" href="#popup:myform">Ro‘yxatdan o‘tish <span class="arr"><svg class="ic"><use href="#i-arrow"/></svg></span></a>
  </div>
@@ -1080,10 +1080,13 @@ function renderPlans(){
    '<div class="pd"><p class="stl"><span>KIRISH CHIPTASI</span><span>'+(PLANS.indexOf(p)+1)+' / '+PLANS.length+'</span></p><div class="gift">'+ic('i-gift')+'<span><small>SOVG‘A</small>Norbekov Premium botiga <b>'+p.months+' oylik obuna</b></span></div>'+
    '<a class="btn'+(featured?'':' ghost')+'" href="#popup:myform" data-plan="'+p.id+'">'+(p.cta||p.name+'ni tanlash')+' <span class="arr">'+ic('i-arrow')+'</span></a><div class="bcode"><i></i><span>№ '+code+'</span></div></div></article>';
  }).join('');
- renderStages();
+ renderStages();updateTicker();
  $('#nm-tlabel').textContent=PERIODS[period].label;
  if(!CFG.showPrices){$('#nm-timer').style.display='none'}
 }
+function updateTicker(){var lo=Math.min.apply(null,PLANS.map(function(p){return p.prices[period]})),hi=Math.max.apply(null,PLANS.map(function(p){return p.prices[period]}));
+ $$('.tick-track span').forEach(function(sp){var b=sp.querySelectorAll('b');if(b.length>1){b[0].textContent=money(lo);b[1].textContent=money(hi)}});
+ var t=$('.tick');if(t)t.setAttribute('aria-label','Intensiv narxlari '+money(lo)+' so‘mdan '+money(hi)+' so‘mgacha')}
 function setView(v){var old=view;if(v===old)return;view=v;renderStages();
  PLANS.forEach(function(p){var box=$('[data-price="'+p.id+'"]');if(!box)return;var from=p.prices[old];box.innerHTML=priceHTML(p);box.classList.remove('flash');void box.offsetWidth;box.classList.add('flash');
   var el=box.querySelector('.pv'),to=p.prices[v];if(!el||reduce)return;var t0=performance.now();(function f(t){var k=Math.min((t-t0)/700,1),e=1-Math.pow(1-k,3);el.textContent=money(Math.round((from+(to-from)*e)/1000)*1000);if(k<1)requestAnimationFrame(f);else el.textContent=money(to)})(t0)})}
